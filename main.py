@@ -1,4 +1,5 @@
 import readchar
+from modules import *
 
 def main():
     print(
