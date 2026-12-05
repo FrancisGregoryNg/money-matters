@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-
+from tools import *
 
 tax_rates = pd.DataFrame(
     data = [
@@ -28,4 +28,24 @@ tax_rates["prior_cumulative_tax"] = (
     tax_rates["incremental_tax"].cumsum().shift(1).fillna(0)
 )
 
-print(tax_rates)
+def net_income():
+    menu = '''
+[Net Income]:
+1. Calculate for a specific month
+2. Calculate for the year
+
+0. Go back to main menu
+'''        
+    choices = [0,1,2]
+    while True:
+        clear_terminal()
+        print(menu)
+        mode = num_select(choices)
+        match mode:
+            case 0:
+                return
+            case 1:
+                break
+            case 2:
+                break
+    return
